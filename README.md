@@ -1,32 +1,44 @@
 # vector_tile_renderer
 
-A vector tile renderer for use in creating map tile images or writing to a canvas.
-Written in Dart to enable use of vector tiles with Flutter.
+A fork of [dart-vector-tile-renderer](https://github.com/greensopinion/dart-vector-tile-renderer)
+by David Green, which draws vector map tiles to a Flutter canvas or image.
 
-Looking for a flutter map widget that uses vector tiles? Take a look at [vector_map_tiles](https://github.com/greensopinion/flutter-vector-map-tiles)
+Upstream is no longer maintained. This fork keeps its 6.x line, the one that
+draws with `dart:ui` rather than `flutter_gpu`, working with current Flutter.
+It is maintained for [BusNeighbor](https://bus.dydx.org), a bus tracking app
+for Philadelphia.
 
-## Example
+![rendered tile](rendered-tile.png)
 
-An example of output:
+## Use
 
-![rendered tile](https://raw.githubusercontent.com/greensopinion/dart-vector-tile-renderer/main/rendered-tile.png)
+```yaml
+dependencies:
+  vector_tile_renderer:
+    git:
+      url: https://github.com/jos-eph/vector_tile_renderer.git
+      ref: <full commit SHA>
+```
 
-## Known Issues
+## Scope
 
-* Theme layer types not implemented: raster, circle, fill-extrusion, heatmap, hillshade, sky
+Changes here are bug fixes, speed, and small additions to the public API. Out
+of scope: publishing to pub.dev, a map widget, and full support for the
+MapLibre style specification.
 
-## Development
+[CHANGELOG.md](CHANGELOG.md) lists what differs from upstream 6.1.1.
 
-### Continuous Integration
+## Differences from the MapLibre style specification
 
-CI with GitHub Actions:
+Styles written for this renderer depend on these, so they will stay:
 
-[![CI status](https://github.com/greensopinion/dart-vector-tile-renderer/actions/workflows/CI.yaml/badge.svg)](https://github.com/greensopinion/dart-vector-tile-renderer/actions)
+* `text-letter-spacing` is in pixels, not ems.
+* `line-dasharray` is in pixels, not line widths.
+* `text-offset` and `text-padding` are ignored.
+* A halo is four blurred shadows. `text-halo-blur` is ignored.
+* A street name may run past the end of a short street.
 
-### Resources
-
-* [Maputnik Style Editor](https://maputnik.github.io/)
-* Theme [style specification](https://docs.mapbox.com/mapbox-gl-js/style-spec/)
+These layer types are not drawn: circle, heatmap, hillshade, and sky.
 
 ## Contributors
 

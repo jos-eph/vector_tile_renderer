@@ -1,3 +1,9 @@
+## 6.1.1+fork.1
+
+First release of this fork.
+
+* remove the example app
+
 ## 6.1.1
 
 * fix `vector_tile` dependency to include 4.x versions
