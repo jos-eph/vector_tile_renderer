@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/painting.dart';
 import 'package:test/test.dart';
 import 'package:vector_tile_renderer/src/model/geometry_decoding.dart';
 import 'package:vector_tile_renderer/src/model/geometry_model.dart';

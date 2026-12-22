@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/painting.dart';
 
 import '../../vector_tile_renderer.dart';
 import '../context.dart';
