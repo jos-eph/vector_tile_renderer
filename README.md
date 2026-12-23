@@ -35,7 +35,8 @@ Styles written for this renderer depend on these, so they will stay:
 * `text-letter-spacing` is in pixels, not ems.
 * `line-dasharray` is in pixels, not line widths.
 * `text-offset` and `text-padding` are ignored.
-* A halo is four blurred shadows. `text-halo-blur` is ignored.
+* A halo is four blurred shadows. Without a `text-halo-blur`, the blur is the
+  halo's width, not 0.
 * A street name may run past the end of a short street.
 
 These layer types are not drawn: circle, heatmap, hillshade, and sky.
