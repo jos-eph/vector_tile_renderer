@@ -53,6 +53,7 @@ class DefaultLayer extends ThemeLayer {
 
       context.tileSpaceMapper.drawInTileSpace(() {
         for (final feature in features) {
+          if (!identical(feature.layer, layer)) continue;
           context.featureRenderer.render(
             context,
             type,

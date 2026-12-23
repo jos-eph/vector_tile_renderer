@@ -128,11 +128,14 @@ class PaintFactory {
         : expressionParser.parse(layout['$prefix-join']).asLineJoinExpression();
     List<double>? dashArray;
     final dashJson = paint['$prefix-dasharray'];
-    if (dashJson != null && dashJson is List<num> && dashJson.length >= 2) {
-      if (dashJson.any((element) => element < .0)) {
+    if (dashJson is List &&
+        dashJson.length >= 2 &&
+        dashJson.every((e) => e is num)) {
+      final lengths = dashJson.cast<num>();
+      if (lengths.any((length) => length < 0)) {
         logger.warn(() => '$prefix-dasharray contains value < 0');
       } else {
-        dashArray = dashJson.map((e) => e.toDouble()).toList(growable: false);
+        dashArray = [for (final length in lengths) length.toDouble()];
       }
     }
 

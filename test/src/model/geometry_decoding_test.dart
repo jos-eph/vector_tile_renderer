@@ -222,5 +222,42 @@ void main() {
 
       expect(polygons, hasLength(2));
     });
+
+    group('with a ring that has no area', () {
+      // 0,0 to 2,2 and back: a line, not a ring.
+      final flat = [
+        command(moveTo, 1),
+        zigZag(0),
+        zigZag(0),
+        command(lineTo, 2),
+        zigZag(1),
+        zigZag(1),
+        zigZag(1),
+        zigZag(1),
+        command(closePath, 1),
+      ];
+      // Clockwise, starting where the flat ring ended.
+      final triangle = [
+        command(moveTo, 1),
+        zigZag(0),
+        zigZag(0),
+        command(lineTo, 2),
+        zigZag(1),
+        zigZag(1),
+        zigZag(-1),
+        zigZag(0),
+        command(closePath, 1),
+      ];
+
+      test('keeps the polygons around it', () {
+        expect(
+          decodePolygons([...triangle, ...flat, ...triangle]),
+          hasLength(2),
+        );
+      });
+      test('is empty when no other ring is left', () {
+        expect(decodePolygons(flat), isEmpty);
+      });
+    });
   });
 }

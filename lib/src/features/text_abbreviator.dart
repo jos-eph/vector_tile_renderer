@@ -52,7 +52,18 @@ class TextAbbreviator {
   factory TextAbbreviator() => _instance;
   TextAbbreviator._();
 
+  /// Enough for every name in a dense city tile, with room to spare.
+  static const _maxAbbreviations = 1024;
+  final Map<String, String> _abbreviations = {};
+
   String abbreviate(String text) {
+    final known = _abbreviations[text];
+    if (known != null) return known;
+    if (_abbreviations.length == _maxAbbreviations) _abbreviations.clear();
+    return _abbreviations[text] = _abbreviate(text);
+  }
+
+  String _abbreviate(String text) {
     final parts = text.split(RegExp(r'\s+'));
     if (parts.isEmpty) {
       return text;

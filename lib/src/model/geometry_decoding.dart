@@ -148,10 +148,9 @@ Iterable<TilePolygon> decodePolygons(List<int> geometry) {
     assert(_decodeCommandLength(closePathCommand) == 1);
 
     if (a == 0) {
-      // The tile data is invalid.
-      // We can't know if the ring is exterior or interior.
-      // The safe thing to do is to stop decoding.
-      return decoded;
+      // A ring without area is neither exterior nor interior, and draws
+      // nothing. Skip it and keep the rest of the feature.
+      continue;
     }
 
     if (a.isNegative) {
@@ -174,7 +173,8 @@ Iterable<TilePolygon> decodePolygons(List<int> geometry) {
   }
 
   // The last polygon wont be completed in the decode loop, so yield it now.
-  assert(rings != null);
-  decoded.add(TilePolygon(rings!));
+  if (rings != null) {
+    decoded.add(TilePolygon(rings));
+  }
   return decoded;
 }
