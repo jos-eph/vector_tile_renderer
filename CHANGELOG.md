@@ -1,3 +1,11 @@
+## 6.1.1+fork.1
+
+First release of this fork.
+
+* remove the example app
+* import `painting.dart` rather than `material.dart`, which Flutter 3.50 deprecates
+* require `vector_tile` 4
+
 ## 6.1.1
 
 * fix `vector_tile` dependency to include 4.x versions

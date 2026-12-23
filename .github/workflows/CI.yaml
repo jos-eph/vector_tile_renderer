@@ -2,23 +2,25 @@ name: CI
 
 on:
   push:
-    branches:
-      - 6.0.0
+    branches: [6.x]
   pull_request:
-    branches:
-      - 6.0.0
+    branches: [6.x]
+
+permissions:
+  contents: read
 
 jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.50.1
 
       - name: Install dependencies
         run: flutter pub get
