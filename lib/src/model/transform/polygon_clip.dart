@@ -28,6 +28,19 @@ class PolygonClip {
   }
 
   TileLine? _clipRing(TileLine ring) {
+    final box = ring.bounds();
+    if (box.right < bounds.left ||
+        box.left > bounds.right ||
+        box.bottom < bounds.top ||
+        box.top > bounds.bottom) {
+      return null;
+    }
+    if (box.left >= bounds.left &&
+        box.right <= bounds.right &&
+        box.top >= bounds.top &&
+        box.bottom <= bounds.bottom) {
+      return ring;
+    }
     var outputList = ring.points;
     for (final edge in _Edge.values) {
       final inputList = outputList;
@@ -86,7 +99,7 @@ class PolygonClip {
     if (_vertical([l0p0, l0p1])) {
       final x = l0p0.x;
       final m2 = (l1p1.y - l1p0.y) / (l1p1.x - l1p0.x);
-      final b2 = l1p0.y - m2 * l1p0.y;
+      final b2 = l1p0.y - m2 * l1p0.x;
       final y = m2 * x + b2;
       return TilePoint(x, y) - shift;
     } else if (_vertical(second)) {

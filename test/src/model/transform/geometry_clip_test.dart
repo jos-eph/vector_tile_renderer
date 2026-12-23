@@ -255,6 +255,54 @@ void main() {
   });
 
   group('polygon clip', () {
+    const area = ClipArea(0, 0, 10, 10);
+
+    test('returns a ring inside the area as it is', () {
+      final ring = TileLine(const [
+        TilePoint(0, 0),
+        TilePoint(10, 0),
+        TilePoint(10, 10),
+      ]);
+
+      final clipped = clipPolygon(TilePolygon([ring]), area)!;
+
+      expect(clipped.rings.single, same(ring));
+    });
+    test('drops a polygon outside the area', () {
+      final ring = TileLine(const [
+        TilePoint(11, 0),
+        TilePoint(20, 0),
+        TilePoint(20, 10),
+      ]);
+
+      expect(clipPolygon(TilePolygon([ring]), area), isNull);
+    });
+    test('clips the exterior and keeps a hole that is inside', () {
+      final hole = TileLine(const [
+        TilePoint(2, 2),
+        TilePoint(2, 4),
+        TilePoint(4, 4),
+      ]);
+      final polygon = TilePolygon([
+        TileLine(const [
+          TilePoint(-5, -5),
+          TilePoint(15, -5),
+          TilePoint(15, 15),
+          TilePoint(-5, 15),
+        ]),
+        hole,
+      ]);
+
+      final clipped = clipPolygon(polygon, area)!;
+
+      expect(clipped.rings, hasLength(2));
+      expect(clipped.bounds(), area);
+      expect(clipped.rings.last, same(hole));
+    });
+    test('drops a polygon whose exterior has no points', () {
+      expect(clipPolygon(TilePolygon([TileLine(const [])]), area), isNull);
+    });
+
     group('simple polygons', () {
       test('intersecting', () {
         final polygon = TilePolygon([
