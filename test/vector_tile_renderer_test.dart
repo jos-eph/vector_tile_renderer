@@ -11,7 +11,6 @@ void main() {
   });
   test('provides themes', () {
     expect(Theme, isNotNull);
-    expect(ProvidedThemes, isNotNull);
     expect(ThemeReader, isNotNull);
   });
   test('provides sprites', () {

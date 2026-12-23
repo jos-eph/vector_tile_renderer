@@ -2,9 +2,10 @@ import 'dart:ui';
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 import 'package:vector_tile_renderer/src/constants.dart';
-import 'package:vector_tile_renderer/src/themes/light_theme.dart';
+
 import 'package:vector_tile_renderer/vector_tile_renderer.dart';
 
+import '../src/light_theme.dart';
 import '../src/test_tile.dart';
 
 Picture _renderPicture({

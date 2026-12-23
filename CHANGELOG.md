@@ -5,6 +5,7 @@ First release of this fork.
 * remove the example app
 * import `painting.dart` rather than `material.dart`, which Flutter 3.50 deprecates
 * require `vector_tile` 4
+* move the bundled light theme, `ProvidedThemes`, into the tests
 
 ## 6.1.1
 

@@ -3,12 +3,13 @@ import 'package:vector_tile_renderer/vector_tile_renderer.dart';
 
 import 'test_files.dart';
 import 'test_logger.dart';
+import 'test_theme.dart';
 import 'test_tile.dart';
 
 void main() {
   Future<void> assertImageWith(Tile tile, {required double zoom}) async {
     final renderer = ImageRenderer(
-      theme: ProvidedThemes.lightTheme(logger: testLogger),
+      theme: lightTheme(),
       scale: 4,
       logger: testLogger,
     );
@@ -26,9 +27,7 @@ void main() {
   }
 
   test('renders a vector tile', () async {
-    final tile = await readTestTile(
-      ProvidedThemes.lightTheme(logger: testLogger),
-    );
+    final tile = await readTestTile(lightTheme());
     await assertImageWith(tile, zoom: 6);
     await assertImageWith(tile, zoom: 13);
     await assertImageWith(tile, zoom: 15);
