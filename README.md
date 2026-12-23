@@ -5,8 +5,8 @@ by David Green, which draws vector map tiles to a Flutter canvas or image.
 
 Upstream is no longer maintained. This fork keeps its 6.x line, the one that
 draws with `dart:ui` rather than `flutter_gpu`, working with current Flutter.
-It is maintained for [BusNeighbor](https://bus.dydx.org), a bus tracking app
-for Philadelphia.
+It is maintained by [Joseph D. Mirarchi](https://github.com/jos-eph) for
+[BusNeighbor](https://bus.dydx.org), a bus tracking app for Philadelphia.
 
 ![rendered tile](rendered-tile.png)
 
