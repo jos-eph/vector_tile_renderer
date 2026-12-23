@@ -10,6 +10,10 @@ First release of this fork.
   `TilePoint`, `TileLine`, and `TilePolygon`
 * add `ImageRenderer.painterProvider`, `ImageRenderer.record`, and
   `ImageRenderer.imageSize`
+* read `line-dasharray` from decoded JSON
+* skip a polygon ring that has no area, rather than the rest of its feature
+* draw a feature once when two tile layers share a name
+* remember abbreviated street names
 
 ## 6.1.1
 

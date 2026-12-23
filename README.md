@@ -48,6 +48,8 @@ Many thanks to [the contributors](https://github.com/greensopinion/dart-vector-t
 
 Copyright 2021 David Green
 
+Copyright 2026 Joseph D. Mirarchi (changes in this fork)
+
 Redistribution and use in source and binary forms, with or without modification,
 are permitted provided that the following conditions are met:
 
