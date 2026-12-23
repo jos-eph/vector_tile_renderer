@@ -1,3 +1,8 @@
+## 6.1.1+fork.2
+
+* blur a halo by its `text-halo-blur`. A halo without one is still blurred by its
+  width
+
 ## 6.1.1+fork.1
 
 First release of this fork.
