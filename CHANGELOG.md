@@ -14,6 +14,8 @@ First release of this fork.
 * skip a polygon ring that has no area, rather than the rest of its feature
 * draw a feature once when two tile layers share a name
 * remember abbreviated street names
+* clip polygon rings that are wholly inside or outside without visiting each
+  edge
 
 ## 6.1.1
 
