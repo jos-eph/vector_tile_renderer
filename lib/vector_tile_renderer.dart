@@ -2,9 +2,11 @@ library;
 
 export 'package:vector_tile/vector_tile.dart' show VectorTile;
 
+export 'src/constants.dart' show tileSize;
 export 'src/image_renderer.dart';
 export 'src/image_to_png.dart';
 export 'src/logger.dart';
+export 'src/model/geometry_model.dart' show TileLine, TilePoint, TilePolygon;
 export 'src/model/tile_data_model.dart';
 export 'src/model/tile_factory.dart';
 export 'src/model/tile_model.dart';
@@ -13,10 +15,11 @@ export 'src/model/transform/tile_translate.dart';
 export 'src/renderer.dart';
 export 'src/symbols/symbols.dart';
 export 'src/symbols/text_painter.dart';
-export 'src/themes/provided_themes.dart';
+export 'src/themes/selector.dart' show LayerSelector, TileLayerSelector;
 export 'src/themes/sprite.dart';
 export 'src/themes/sprite_reader.dart';
 export 'src/themes/theme.dart';
+export 'src/themes/theme_layers.dart' show DefaultLayer;
 export 'src/themes/theme_reader.dart';
 export 'src/tile_source.dart';
 export 'src/tileset.dart' hide InternalTileset;

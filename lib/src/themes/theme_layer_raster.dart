@@ -4,7 +4,6 @@ import '../../vector_tile_renderer.dart';
 import '../context.dart';
 import '../features/extensions.dart';
 import 'expression/expression.dart';
-import 'selector.dart';
 
 class RasterPaintModel {
   final Expression<double> opacity;
